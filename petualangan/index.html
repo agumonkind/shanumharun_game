@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183749"><title>Pulau Pijar • Petualangan Sains</title>
+<style>
+@font-face{font-family:F;src:url(font.woff2);font-weight:300 700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;font:550 18px F,sans-serif;color:#19354a;background:#183749;text-align:center}
+#game{position:fixed;inset:0;overflow:hidden;touch-action:none}
+canvas{image-rendering:pixelated}#land{width:100%;height:100%;display:block}
+button,.chip{font:650 17px F,sans-serif;color:inherit;background:#fff9df;border:3px solid #1d354b;border-radius:18px;box-shadow:0 4px #193449,inset 0 -4px #1626441c;min-height:48px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:active{translate:0 3px;box-shadow:none}
+.gold{background:#ffda53}.aqua{background:#6be7d0}
+#ui{position:absolute;inset:0;pointer-events:none}button,#stick,.veil,.cover,a{pointer-events:auto}
+.row,header,footer{display:flex;align-items:center;justify-content:center;gap:9px}
+header,footer{justify-content:space-between;position:absolute;left:4%;right:4%;top:max(env(safe-area-inset-top),14px)}
+footer{top:auto;bottom:max(24px,env(safe-area-inset-bottom));align-items:end}
+.cover,.veil{position:absolute;inset:0;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;background:#112d4780;padding:14px}
+.cover{background:linear-gradient(#10334b77,transparent 42%,transparent 54%,#112c4799);flex-direction:column;justify-content:space-between;padding:7svh 10px 5svh}
+h1{color:#fff8dd;font-size:clamp(52px,min(15vw,11vh),108px);letter-spacing:-.035em;line-height:.98;margin:8px 0 12px;paint-order:stroke fill;-webkit-text-stroke:.105em #19354a;filter:drop-shadow(0 5px #19354a);transform:rotate(-4deg)}
+h1 b{color:#ffe352}
+.label{font-size:14px;font-weight:650;letter-spacing:2px;color:#fff9cf;text-shadow:0 2px #133442;text-transform:uppercase}
+.cover .row button{min-width:min(40vw,200px);font-size:23px;padding:13px 10px}
+a,.light{color:white;text-shadow:0 2px 3px #183345}
+a{display:inline-block;font-size:14px;margin-top:15px}
+#stick{width:124px;height:124px;border-radius:50%;background:#19354a60;border:3px solid #fff9;position:relative;touch-action:none}
+#stick i,#stick:before,#stick:after{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#fff8;content:'';width:90%;height:7px;border-radius:25px}
+#stick:after{width:7px;height:90%}#stick i{z-index:2;border-radius:100%;width:55px;height:55px;background:#fff9db;border:3px solid;box-shadow:0 4px #19354a}
+#go{border-radius:50%;height:88px;width:88px;font-size:18px;padding:0}
+#hint{position:absolute;top:77px;left:50%;transform:translateX(-50%);background:#16354aeb;color:white;padding:7px 13px;border-radius:18px;width:max-content;max-width:93%;font-size:15px}
+.card{width:min(480px,100%);background:#fff9e8;padding:16px 15px 22px;border:4px solid;border-radius:26px;box-shadow:0 6px #173142}
+h2{font-size:26px;margin:6px auto;line-height:1.08}p{margin:12px auto}
+#battle{display:block;width:100%;border-radius:16px;margin:12px 0;background:#89e1ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid button{padding:6px 0 10px;font-size:clamp(13px,3.8vw,17px)}
+.grid canvas{display:block;width:100%;margin:auto}.dim canvas{filter:brightness(.18);opacity:.4}
+.answers{display:flex;gap:6px}.answers button{flex:1;padding:8px 1px 12px;overflow-wrap:anywhere;font-size:16px}.answers span{display:block;font:32px sans-serif;margin-bottom:4px}
+#feedback{color:#924013;font-size:16px}
+@media(max-height:510px) and (orientation:landscape){.cover{flex-direction:row;justify-content:space-around;padding:15px}.cover .row{flex-direction:column}#stick{width:98px;height:98px}#hint{top:12px;max-width:40%}.card:has(#battle){width:min(95vw,800px)}#battle{float:left;width:39%;margin:8px 12px 0 0}.card{display:flow-root}.grid{grid-template-columns:repeat(4,1fr)}.grid canvas{width:65px}}
+</style><div id=game><canvas id=land></canvas><div id=ui></div></div>
+<script src="frames.js"></script><script src="island.js"></script></html>
