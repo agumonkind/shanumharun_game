@@ -68,7 +68,7 @@ function gameCloud(){
  save();Cloud.flush();home();Cloud.panel()
 }
 function menu(){
- card('menu','<div class=row><h2>Ekspedisi '+data.wave+'</h2><button onclick="play()">×</button></div><p>Usia '+age+' tahun • '+data.ids.length+' teman • '+data.energy+' ⚡</p><p>'+data.score+' jawaban benar · Putaran '+(1+Math.floor(data.score/1000))+'</p><progress max=1000 value="'+(data.score%1000)+'"></progress><p class=small>Tekan Cari untuk mendekati Pokémon. Kurangi tenaganya, lalu lempar bola. Tiga jawaban benar memberi energi untuk satu evolusi.</p><div class=pair><button onclick="muted=!muted;save();menu()">Suara '+(muted?'aktif':'mati')+'</button><button onclick="save();home()">Ganti profil</button><button id=cloudMenu onclick="gameCloud()">☁ '+Cloud.status(age)+'</button><button onclick="backup()">Unduh progres</button><button onclick="$(\'file\').click()">Pulihkan</button><button onclick="nextWave();play()">Ganti kawanan</button><button class=gold onclick="play()">Lanjut</button></div><input id=file hidden type=file accept=".json,application/json" onchange="restore(this.files[0])"><p class=small>'+(saveOK?'Buka menu cloud untuk memeriksa progres kedua profil.':'Penyimpanan gagal. Unduh progres sebelum keluar.')+'</p>')
+ card('menu','<div class=row><h2>Ekspedisi '+data.wave+'</h2><button onclick="play()">×</button></div><p>Usia '+age+' tahun • '+data.ids.length+' teman • '+data.energy+' ⚡</p><p>'+data.score+' jawaban benar · Putaran '+(1+Math.floor(data.score/1000))+'</p><progress max=1000 value="'+(data.score%1000)+'"></progress><p class=small>Tekan Cari untuk mendekati Pokémon. Kurangi tenaganya, lalu lempar bola. Tiga jawaban benar memberi energi untuk satu evolusi.</p><div class=pair><button onclick="muted=!muted;save();menu()">Suara '+(muted?'aktif':'mati')+'</button><button onclick="save();home()">Ganti profil</button><button id=cloudMenu onclick="gameCloud()">☁ '+Cloud.status(age)+'</button><button onclick="salinDrive()">Salin ke Drive</button><button onclick="backup()">Unduh progres</button><button onclick="$(\'file\').click()">Pulihkan</button><button onclick="nextWave();play()">Ganti kawanan</button><button class=gold onclick="play()">Lanjut</button></div><input id=file hidden type=file accept=".json,application/json" onchange="restore(this.files[0])"><p class=small>'+(saveOK?'Buka menu cloud untuk memeriksa progres kedua profil.':'Penyimpanan gagal. Unduh progres sebelum keluar.')+'</p>')
 }
 const atlas={}
 function imageAsset(k){if(!atlas[k]){let im=atlas[k]=new Image();im.src=k+'.png'}return atlas[k]}
@@ -220,3 +220,9 @@ function battle(){
  box(c,'#192940',x-11,y-1,22,3);oval(c,'#192940',x,y,5,5);oval(c,'white',x,y,3,3)
  }}
 home();requestAnimationFrame(draw)
+
+async function salinDrive(){
+ const token='PIJAR:'+btoa(JSON.stringify(data))
+ try{await navigator.clipboard.writeText(token);alert('Kode progres disalin. Di game Google Drive, buka Google Drive → Pindahkan progres lama. Tempel kode hanya di game pribadi Anda.')}
+ catch{prompt('Salin kode ini hanya ke game Google Drive pribadi Anda.',token)}
+}
