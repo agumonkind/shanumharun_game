@@ -1,0 +1,33 @@
+.card{max-width:100%;overflow-wrap:anywhere}
+.card .row{justify-content:space-between}
+.small,#feedback{font-size:16px;color:#46576b}
+#feedback{margin-top:10px;color:#903f24}
+.duo,.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.duo{margin:12px 0 5px}
+.status{font-size:15px;text-align:left}
+.status span{float:right}
+.status div{border:2px solid;border-radius:20px;background:#203148;overflow:hidden;margin-top:3px}
+.status i{display:block;height:8px;border-radius:15px}
+.card #battle{margin:8px auto}
+.options{display:grid;gap:8px}
+.options button{text-align:left;padding:10px 14px 13px;line-height:1.18;background:#fff}
+.options button.aqua{background:#7decc4}
+button:disabled{opacity:.56;cursor:default}
+.question{font-size:clamp(18px,2.6svh,23px);line-height:1.12}
+.catch{width:100%;margin-top:12px}
+.ball{vertical-align:middle;display:inline-block;width:26px;height:26px;border:3px solid;border-radius:100%;background:radial-gradient(white 17%,#19354a 19% 32%,transparent 33%),linear-gradient(#ff5041 44%,#19354a 44% 58%,white 58%);margin-right:4px}
+.pager,form{margin-top:16px;display:flex;align-items:center;gap:8px}
+#find input{font:inherit;width:50%;min-width:0;flex:1;user-select:text;border-radius:16px;border:2px solid;padding:8px}
+.grid canvas{width:min(100%,10svh)}
+.grid button{font-size:clamp(12px,3.1vw,16px)}
+#face,.shine{width:132px;max-width:54%;margin:12px auto;border-radius:18px}
+.shine{animation:show .95s ease-out both;width:180px}
+@keyframes show{0%{opacity:0;transform:scale(.2) rotate(-15deg);filter:brightness(3)}75%{transform:scale(1.2)}}
+progress{accent-color:#129472;max-width:95%}
+@media(max-height:650px){.card{padding:10px 10px 15px}.card #battle{width:73%}.card p{margin:8px auto}.veil{padding:5px}}
+@media(orientation:landscape) and (max-height:510px){.card #battle{width:36%;margin:12px}.card .duo{clear:both}.card .pair{margin-top:10px}.card .catch{max-width:52%}}
+@media(prefers-reduced-motion:reduce){.shine{animation:none}}
+.options button b{display:inline-grid;place-items:center;min-width:26px;height:26px;background:#ffde67;border-radius:50%;margin-right:5px}
+.card .question{overflow-wrap:anywhere}
+@media(max-width:360px){.card{padding:12px 10px 18px}.pair button{font-size:15px;padding:10px 4px}.duo{gap:12px}.status{font-size:13px}}
+
