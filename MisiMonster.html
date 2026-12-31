@@ -38,6 +38,14 @@ p{margin:12px auto;line-height:1.3}.answers{display:grid;grid-auto-flow:column;g
 .grid .mon{width:min(100%,15svh,116px)}.grid button{padding:5px 0 12px}.locked .mon{filter:brightness(.26);opacity:.55}
 @media(max-height:510px) and (orientation:landscape){.home{padding:24px 0}.trio{width:64vh}.home h2{margin:1px 0 8px}.age{padding:4px 0 8px}.map{padding-top:12px}.field{height:74vh;min-height:266px}.wild{width:85px}.panel .mon{width:84px}.panel{margin:8px auto;padding:9px 16px 16px}.panel h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.poke image{image-rendering:pixelated}
+.poke{filter:drop-shadow(0 3px 0 #15355c30)}
+.trio{width:min(96%,65svh,680px);align-items:center}
+.trio .poke:first-child,.trio .poke:last-child{width:49%;transform:none;margin:0}
+.trio .poke:first-child{position:relative;top:2svh}
+.wild span{font-size:clamp(14px,4vw,16px);padding:3px 7px}
+@media(max-height:510px) and (orientation:landscape){.trio{width:56vh}.map h2{font-size:19px}.map{padding-top:40px}.field{height:70vh}}
 </style><main id=app></main>
 <script>
 const app=document.querySelector('#app'), many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
@@ -55,8 +63,12 @@ ${tree(50,655,1.35)}${tree(955,624,1.48)}${tree(875,595,.8)}
 ${many(95,i=>`<path transform="translate(${i*147%1000} ${540+i*81%360})" d="M-7 -9L0 0L6 -12" fill="none" stroke="#389d5044" stroke-width="4"/>`)}
 ${many(26,i=>`<g transform="translate(${i%2?1000-i*39%220:i*39%220} ${630+i*71%270}) scale(${.5+i%4*.29})"><path stroke="${['white','#fff598','#ffabb6'][i%3]}" stroke-width="12" stroke-linecap="round" d="M-9 0H9M0 -9V9"/><circle r="5" fill="#ffae29"/></g>`)}
 </svg>`
-const names=['Tuni','Biru','Bara','Lumi','Batu','Mimi']
+const names=['Venusaur','Blastoise','Bara','Lumi','Batu','Mimi']
+// Sprites supplied from JSLegendDev/Pokemon-p5js, assets/VENUSAUR.png and assets/BLASTOISE.png.
+const sprites=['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']
 function mon(i){
+if(i<2)return `<svg class="mon poke" viewBox="0 0 160 160" role="img" aria-label="${names[i]}"><ellipse cx="80" cy="142" rx="72" ry="12" fill="#16355933"/><image href="data:image/png;base64,${sprites[i]}" width="160" height="160" y="${i?-15:0}"/></svg>`
+
 let [a,b]=[['#9bea62','#42be83'],['#74eafa','#4091ed'],['#ffc44e','#fa7646'],['#ffe884','#f89835'],['#debbff','#9366ca'],['#ffa7cd','#ee629f']][i]
 let extra=[
 '<path fill="#38bb70" d="M97 62Q22 65 28 12Q95 6 97 62"/><path fill="#a6ed49" d="M98 60Q96 4 165 5Q163 56 98 60"/><path fill="none" d="M65 34L100 60L137 24"/>',
@@ -76,9 +88,9 @@ ${[0,1].map(j=>`<g transform="translate(${j*200} 0) scale(${j?-1:1} 1)"><ellipse
 <path fill="#ff7580" stroke-width="4" d="M86 111Q100 115 114 111C112 136 88 136 86 111Z"/>
 <path d="M57 69Q67 60 81 59" stroke="#ffffff9e" stroke-width="8" fill="none"/></g></svg>`}
 const lessons=[
-[['Tanahku kering. Siram aku dengan apa?','💧 Air|🧱 Bata|🧂 Garam','Akar menyerap air dari tanah.','Cari tetesan yang turun saat hujan.'],
+[['Tanah di sekitar bungaku kering. Siram dengan apa?','💧 Air|🧱 Bata|🧂 Garam','Akar menyerap air dari tanah.','Cari tetesan yang turun saat hujan.'],
 ['Dua tanaman sama-sama disiram. Satu di tempat terang, satu di lemari gelap. Mana yang bisa membuat makanan dengan cahaya?','☀️ Tempat terang|🚪 Lemari gelap','Daun menggunakan energi cahaya untuk membuat makanan dari air dan karbon dioksida. Proses ini disebut fotosintesis.','Proses ini membutuhkan cahaya.']],
-[['Aku ingin membuat es. Mana yang harus kudinginkan sampai membeku?','💧 Air|🍂 Daun|🪨 Batu','Air berubah menjadi es saat membeku.','Cari bahan yang bisa kamu minum.'],
+[['Aku ingin membuat es. Mana yang bisa membeku menjadi es?','💧 Air|🍂 Daun|🪨 Batu','Air berubah menjadi es saat membeku.','Cari bahan yang bisa kamu minum.'],
 ['Dua handuk basah dijemur berdampingan. Satu dibentangkan dan satu dilipat. Mana yang biasanya lebih cepat kering?','👐 Terbentang|📦 Terlipat','Saat handuk dibentangkan, lebih banyak permukaan terkena udara sehingga air lebih cepat menguap.','Air lebih mudah menguap jika terkena udara.']],
 [['Bantu aku menyalakan senter. Apa sumber energinya?','🔋 Baterai|🥕 Wortel|🧦 Kaus kaki','Baterai menyediakan energi agar lampu senter menyala.','Benda ini punya tanda tambah dan kurang.'],
 ['Lampuku sudah terhubung ke baterai, tetapi ada celah pada sakelar. Apa yang harus kulakukan?','🔗 Tutup celah|✂️ Potong kabel|🔓 Buka lagi','Saat jalur tersambung dari satu kutub baterai melalui lampu ke kutub lainnya, arus dapat mengalir.','Bayangkan jalur melingkar tanpa putus.']],
@@ -103,7 +115,7 @@ function sound(){return `<button aria-label="Suara" onclick="voice=!voice;this.i
 function home(){
 show(`<header><button aria-label="Cara bermain" onclick="help()">?</button>${sound()}</header>
 <section class=home><h1>Misi<span>Monster</span></h1>
-<div class=trio>${mon(1)+mon(0)+mon(2)}</div>
+<div class=trio>${mon(1)+mon(0)}</div>
 <h2>Pilih usiamu</h2><div class=row>${[5,8].map(x=>`<button class="age ${x==5?'yellow':'mint'}" onclick="start(${x})"><b>${x}</b> tahun <small>▶</small></button>`).join('')}</div></section>`)
 readText='Pilih usiamu. Lima atau delapan tahun.'
 }
@@ -117,7 +129,7 @@ show(`<header><button onclick="home()">‹　${age} tahun</button><button class=
 function walk(el,i){if(busy)return;busy=true;let h=document.querySelector('.hero');h.style.left=el.style.left;h.style.top=el.style.top;setTimeout(()=>{if(h.isConnected)got.includes(i)?fact(i):ask(i)},540)}
 function panel(title,html,back='map()'){show(`<section class=panel><div class=top><button aria-label="Kembali" onclick="${back}">‹</button><strong>${title}</strong>${sound()}</div>${html}</section>`)}
 const listen='<button class=listen onclick="say(readText,true)" aria-label="Dengarkan">'+speaker+'</button>'
-function help(){panel('Cara bermain',mon(0)+'<p>Pilih usiamu, lalu ketuk monster di hutan. Bantu setiap monster memecahkan teka-teki untuk mengajaknya berteman.</p><p>Ketuk ikon suara untuk mengatur narasi. Buka album untuk membaca kembali penemuanmu.</p><button class=yellow onclick="home()">Mengerti</button>','home()');say(document.querySelector('.panel p').textContent)}
+function help(){panel('Cara bermain',mon(0)+'<p>Pilih usiamu, lalu ketuk monster di hutan. Bantu setiap monster memecahkan teka-teki untuk mengajaknya berteman.</p><p>Temui Venusaur di hutan dan bantu Blastoise belajar tentang air. Ketuk ikon suara untuk mengatur narasi. Buka album untuk membaca kembali penemuanmu.</p><button class=yellow onclick="home()">Mengerti</button>','home()');say(document.querySelector('.panel p').textContent)}
 function lesson(i){return lessons[i][age===5?0:1]}
 function ask(i){
 let [q,a,f,h,pic]=lesson(i),answers=a.split('|').map((v,k)=>({v,k})),order=[]
@@ -235,3 +247,28 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
+
+<!-- Source project notice (code license). Pokémon characters and graphics belong to their respective owners.
+MIT License
+
+Copyright (c) 2024 JSLegend
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
