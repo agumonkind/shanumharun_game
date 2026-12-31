@@ -9,10 +9,10 @@ function fresh(){
  let ids=[25,...new Set((old?.got||[]).map(i=>first[i]).filter(valid))]
  return {v:2,age,ids,team:ids.includes(old?.partner)?old.partner:25,x:old?.x??11,y:old?.y??12,energy:0,wave:1,area:first.slice(),order:shuffle(Array.from({length:1000},(_,i)=>i)),score:0,sound:true}
 }
-function verify(o){
+function verify(o,expected=age){
  const list=(x,fn)=>Array.isArray(x)&&x.every(fn)&&new Set(x).size===x.length
  const count=n=>Number.isSafeInteger(n)&&n>=0
- if(o?.v!==2||o.age!==age||!list(o.ids,valid)||!o.ids.includes(25)||!o.ids.includes(o.team)||!list(o.area,valid)||o.area.length!==12||!list(o.order,i=>count(i)&&i<1000)||o.order.length!==1000||![o.score,o.energy,o.wave,o.x,o.y].every(count)||blocked(o.x,o.y)||typeof o.sound!=='boolean')throw Error('Cadangan tidak cocok. Pilih berkas Pulau Pijar untuk usia '+age+' tahun.')
+ if(o?.v!==2||o.age!==expected||!list(o.ids,valid)||!o.ids.includes(25)||!o.ids.includes(o.team)||!list(o.area,valid)||o.area.length!==12||!list(o.order,i=>count(i)&&i<1000)||o.order.length!==1000||![o.score,o.energy,o.wave,o.x,o.y].every(count)||blocked(o.x,o.y)||typeof o.sound!=='boolean')throw Error('Cadangan tidak cocok. Pilih berkas Pulau Pijar untuk usia '+age+' tahun.')
  if(o.fight!=null){
   const f=o.fight
   if(!o.area.includes(f.id)||![f.hp,f.max,f.turn,f.me].every(n=>count(n)&&n>=1)||f.max>12||f.hp>f.max||f.me>6)throw Error('Data giliran tidak valid.')
@@ -23,7 +23,9 @@ function verify(o){
 function save(){
  if(!data)return
  Object.assign(data,{x:px,y:py,team:partner,sound:!muted})
- try{localStorage.setItem(key(),JSON.stringify(data));saveOK=true}catch{saveOK=false}
+ const raw=JSON.stringify(data)
+ try{localStorage.setItem(key(),raw);saveOK=true}catch{saveOK=false}
+ Cloud.changed(age,raw)
 }
 function populate(){
  wild=spots.map((p,i)=>[data.area[i],dex[data.area[i]][0],...p])
@@ -42,7 +44,8 @@ function resume(){
  populate();save()
  if(data.fight){fight=data.fight;focus=data.area.indexOf(fight.id);turn(fight.hp<=2?'Lempar Poké Ball!':'Lanjutkan pertarunganmu.')}else play()
 }
-function start(a){
+function start(a){return Cloud.startProfile(a)}
+function beginGame(a){
  age=a;let raw
  try{raw=localStorage.getItem(key())}catch{}
  try{data=raw?verify(JSON.parse(raw)):fresh();resume()}catch(e){alert(e.message);home();return}
@@ -61,8 +64,11 @@ async function restore(file){
  if(confirm('Ganti progres usia '+age+' tahun dengan cadangan berisi '+v.ids.length+' Pokémon dan '+v.score+' jawaban benar?')){data=v;resume()}
  }catch(e){alert('Gagal membaca cadangan. Periksa berkas dan usia pemain.')}
 }
+function gameCloud(){
+ save();Cloud.flush();home();Cloud.panel()
+}
 function menu(){
- card('menu','<div class=row><h2>Ekspedisi '+data.wave+'</h2><button onclick="play()">×</button></div><p>Usia '+age+' tahun • '+data.ids.length+' teman • '+data.energy+' ⚡</p><p>'+data.score+' jawaban benar · Putaran '+(1+Math.floor(data.score/1000))+'</p><progress max=1000 value="'+(data.score%1000)+'"></progress><p class=small>Tekan Cari untuk mendekati Pokémon. Kurangi tenaganya, lalu lempar bola. Tiga jawaban benar memberi energi untuk satu evolusi.</p><div class=pair><button onclick="muted=!muted;save();menu()">Suara '+(muted?'aktif':'mati')+'</button><button onclick="save();home()">Ganti usia</button><button onclick="backup()">Unduh progres</button><button onclick="$(\'file\').click()">Pulihkan</button><button onclick="nextWave();play()">Ganti kawanan</button><button class=gold onclick="play()">Lanjut</button></div><input id=file hidden type=file accept=".json,application/json" onchange="restore(this.files[0])"><p class=small>'+(saveOK?'Tersimpan di browser ini. Unduh progres sebelum berganti perangkat.':'Penyimpanan gagal. Unduh progres sebelum keluar.')+'</p>')
+ card('menu','<div class=row><h2>Ekspedisi '+data.wave+'</h2><button onclick="play()">×</button></div><p>Usia '+age+' tahun • '+data.ids.length+' teman • '+data.energy+' ⚡</p><p>'+data.score+' jawaban benar · Putaran '+(1+Math.floor(data.score/1000))+'</p><progress max=1000 value="'+(data.score%1000)+'"></progress><p class=small>Tekan Cari untuk mendekati Pokémon. Kurangi tenaganya, lalu lempar bola. Tiga jawaban benar memberi energi untuk satu evolusi.</p><div class=pair><button onclick="muted=!muted;save();menu()">Suara '+(muted?'aktif':'mati')+'</button><button onclick="save();home()">Ganti profil</button><button id=cloudMenu onclick="gameCloud()">☁ '+Cloud.status(age)+'</button><button onclick="backup()">Unduh progres</button><button onclick="$(\'file\').click()">Pulihkan</button><button onclick="nextWave();play()">Ganti kawanan</button><button class=gold onclick="play()">Lanjut</button></div><input id=file hidden type=file accept=".json,application/json" onchange="restore(this.files[0])"><p class=small>'+(saveOK?'Buka menu cloud untuk memeriksa progres kedua profil.':'Penyimpanan gagal. Unduh progres sebelum keluar.')+'</p>')
 }
 const atlas={}
 function imageAsset(k){if(!atlas[k]){let im=atlas[k]=new Image();im.src=k+'.png'}return atlas[k]}

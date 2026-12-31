@@ -33,5 +33,14 @@ h2{font-size:26px;margin:6px auto;line-height:1.08}p{margin:12px auto}
 .answers{display:flex;gap:6px}.answers button{flex:1;padding:8px 1px 12px;overflow-wrap:anywhere;font-size:16px}.answers span{display:block;font:32px sans-serif;margin-bottom:4px}
 #feedback{color:#924013;font-size:16px}
 @media(max-height:510px) and (orientation:landscape){.cover{flex-direction:row;justify-content:space-around;padding:15px}.cover .row{flex-direction:column}#stick{width:98px;height:98px}#hint{top:12px;max-width:40%}.card:has(#battle){width:min(95vw,800px)}#battle{float:left;width:39%;margin:8px 12px 0 0}.card{display:flow-root}.grid{grid-template-columns:repeat(4,1fr)}.grid canvas{width:65px}}
-</style><link rel="stylesheet" href="game.css"><div id=game><canvas id=land></canvas><div id=ui></div></div>
-<script src="../frames.js"></script><script src="dex.js"></script><script src="soal.js"></script><script src="world.js"></script><script src="main.js"></script></html>
+</style><link rel="stylesheet" href="game.css"><style>
+.cover .row button{width:min(41vw,205px);padding:10px 3px 13px}
+.cover small,.cover em{display:block;font-size:15px;font-weight:550}
+.cover em{font-size:12px;margin-top:6px;line-height:1.1}
+#pairCloud{display:inline-block;margin-top:16px;min-height:43px;font-size:16px}
+#pair input{flex:1;min-width:0;font:inherit;user-select:text;border-radius:15px;padding:10px}
+#cloudMenu{grid-column:1/-1;background:#97e4ff}
+.cover a{margin-top:10px}
+@media(max-height:510px) and (orientation:landscape){.cover .row button{font-size:19px;padding:4px 6px 10px}.cover .light,.cover em{margin:3px}.cover{padding:4px}}
+</style><div id=game><canvas id=land></canvas><div id=ui></div></div>
+<script src="../frames.js"></script><script src="dex.js"></script><script src="soal.js"></script><script src="world.js"></script><script src="cloud.js"></script><script src="main.js"></script></html>

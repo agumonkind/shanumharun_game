@@ -97,7 +97,10 @@ self.addEventListener("fetch", (e) => {
     return;
   const url = new URL(req.url);
 
-  if (url.pathname.endsWith(".json")) {
+  const expedition = new URL("petualangan/ekspedisi/", self.registration.scope).pathname;
+  const onlineFirst = url.pathname.startsWith(expedition) &&
+    (req.mode === "navigate" || /\/(main|world|cloud)\.js$/.test(url.pathname));
+  if (onlineFirst || url.pathname.endsWith(".json")) {
     // Data: internet dulu (agar konten baru cepat masuk), salinan offline sebagai cadangan.
     e.respondWith(
       denganBatasWaktu(fetch(req, { cache: "no-cache" }), 3000)
